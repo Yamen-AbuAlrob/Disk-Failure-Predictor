@@ -1,0 +1,29 @@
+done 10 of 91
+done 20 of 91
+done 30 of 91
+done 40 of 91
+done 50 of 91
+done 60 of 91
+done 70 of 91
+done 80 of 91
+done 90 of 91
+                      drive_days  failures  max_drives_per_day
+model                                                         
+HGST HUH721212ALN604      861297       180                9621
+TOSHIBA MG07ACA14TA      3368924       179               37152
+ST12000NM0008            1671057       145               18495
+ST8000NM0055             1177541       112               13063
+HGST HUH721212ALE604     1190182       110               13169
+TOSHIBA MG08ACA16TA      3614263       102               39898
+ST24000NM002H             861587        82                9569
+WDC WUH721816ALE6L4      2387389        74               26261
+TOSHIBA MG10ACA20TE      2117524        64               25206
+WDC WUH722222ALE6L4      4146339        63               45602
+ST16000NM001G            3162117        57               34998
+TOSHIBA MG08ACA16TEY      439243        46                4857
+ST12000NM001G            1193856        44               13168
+ST14000NM001G             949396        39               10492
+ST8000DM002               563210        38                6894
+models: 81
+total failures in file: 1522
+

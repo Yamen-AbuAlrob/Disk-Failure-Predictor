@@ -1,0 +1,8 @@
+dev : rows=  897347 drives= 14816 failing= 116 positives=2055
+test: rows=  224306 drives=  3705 positives=439
+
+fold 0: drives= 2964 failing= 24 rows= 179359 positives= 374 rate=0.209%
+fold 1: drives= 2963 failing= 23 rows= 179669 positives= 403 rate=0.224%
+fold 2: drives= 2963 failing= 23 rows= 179589 positives= 485 rate=0.270%
+fold 3: drives= 2963 failing= 23 rows= 179498 positives= 429 rate=0.239%
+fold 4: drives= 2963 failing= 23 rows= 179232 positives= 364 rate=0.203%

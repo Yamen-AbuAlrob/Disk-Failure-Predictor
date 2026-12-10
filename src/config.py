@@ -7,3 +7,6 @@ FEATURES = [
     "smart_195_raw", "smart_197_raw", "smart_198_raw", "smart_199_raw",
     "smart_240_raw", "smart_241_raw", "smart_242_raw",
 ]
+
+DUPLICATE_FEATURES = ["smart_195_raw", "smart_190_raw", "smart_198_raw"]
+FEATURES = [c for c in FEATURES if c not in DUPLICATE_FEATURES]

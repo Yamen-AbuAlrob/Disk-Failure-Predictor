@@ -1,0 +1,21 @@
+duplicate (drive, date) rows: 0
+failure rows: 145 | failed drives: 145
+failed drives whose last row is the failure day: 1.0
+data ends: 2026-06-30 | observation window ends: 2026-05-31
+
+rows before window: 1671057 | rows after window: 1121653
+drives in window: 18521
+positive rows: 2494 | rate: 0.222%
+drives with at least one positive row: 145
+
+positive rows per failing drive:
+count    145.0
+mean      17.2
+std       10.2
+min        1.0
+25%        9.0
+50%       15.0
+75%       27.0
+max       31.0
+
+saved: data/processed/st12000nm0008_labeled.parquet

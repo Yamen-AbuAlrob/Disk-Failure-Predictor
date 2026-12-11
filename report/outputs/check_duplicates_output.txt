@@ -1,0 +1,44 @@
+=== 1) Equal values in both columns (% of rows) ===
+smart_1_raw     smart_195_raw   100.00%
+smart_190_raw   smart_194_raw   100.00%
+smart_197_raw   smart_198_raw   100.00%
+smart_4_raw     smart_12_raw     75.27%
+smart_9_raw     smart_240_raw     0.00%
+
+=== 2) % of rows with value > 0, by label ===
+label              0      1
+smart_5_raw     7.04  75.77
+smart_187_raw   4.13  72.75
+smart_188_raw  10.13  62.77
+smart_192_raw  94.78  95.91
+smart_197_raw   0.84  33.72
+smart_198_raw   0.84  33.72
+smart_199_raw   1.75   0.00
+
+
+
+
+
+1. Identical Features: Remove Duplicates
+
+| Pair                        | Similarity Rate | Decision                                               |
+| --------------------------- | --------------- | ------------------------------------------------------ |
+| `smart_1` and `smart_195`   | 100%            | Remove `smart_195`                                     |
+| `smart_190` and `smart_194` | 100%            | Remove `smart_190`                                     |
+| `smart_197` and `smart_198` | 100%            | Remove `smart_198`                                     |
+| `smart_4` and `smart_12`    | 75.27%          | Keep both (high correlation, but not identical)        |
+| `smart_9` and `smart_240`   | 0.00%           | Keep both (different values, but correlation is 0.989) |
+
+
+2. The Signal Exists, but It Is Incomplete
+
+Percentage of rows with values greater than zero:
+
+| Feature     | Healthy (0) | 30 Days Before Failure (1) |
+| ----------- | ----------- | -------------------------- |
+| `smart_5`   | 7.04%       | 75.77%                     |
+| `smart_187` | 4.13%       | 72.75%                     |
+| `smart_188` | 10.13%      | 62.77%                     |
+| `smart_197` | 0.84%       | 33.72%                     |
+| `smart_192` | 94.78%      | 95.91%                     |
+

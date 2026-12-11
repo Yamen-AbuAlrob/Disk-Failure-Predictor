@@ -1,0 +1,25 @@
+== HGST HUH721212ALN604 | drives that day: 9492
+raw SMART columns >= 90% filled: 18
+['smart_1_raw', 'smart_2_raw', 'smart_3_raw', 'smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_8_raw', 'smart_9_raw', 'smart_10_raw', 'smart_12_raw', 'smart_22_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_196_raw', 'smart_197_raw', 'smart_198_raw', 'smart_199_raw']
+of them, columns that vary between drives: 16
+['smart_1_raw', 'smart_2_raw', 'smart_3_raw', 'smart_4_raw', 'smart_5_raw', 'smart_8_raw', 'smart_9_raw', 'smart_12_raw', 'smart_22_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_196_raw', 'smart_197_raw', 'smart_198_raw', 'smart_199_raw']
+
+== TOSHIBA MG07ACA14TA | drives that day: 37055
+raw SMART columns >= 90% filled: 26
+['smart_1_raw', 'smart_2_raw', 'smart_3_raw', 'smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_8_raw', 'smart_9_raw', 'smart_10_raw', 'smart_12_raw', 'smart_23_raw', 'smart_24_raw', 'smart_191_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_196_raw', 'smart_197_raw', 'smart_198_raw', 'smart_199_raw', 'smart_220_raw', 'smart_222_raw', 'smart_223_raw', 'smart_224_raw', 'smart_226_raw', 'smart_240_raw']
+of them, columns that vary between drives: 16
+['smart_3_raw', 'smart_4_raw', 'smart_5_raw', 'smart_9_raw', 'smart_12_raw', 'smart_191_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_196_raw', 'smart_197_raw', 'smart_198_raw', 'smart_199_raw', 'smart_220_raw', 'smart_222_raw', 'smart_226_raw']
+
+== ST12000NM0008 | drives that day: 18338
+raw SMART columns >= 90% filled: 23
+['smart_1_raw', 'smart_3_raw', 'smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_9_raw', 'smart_10_raw', 'smart_12_raw', 'smart_18_raw', 'smart_187_raw', 'smart_188_raw', 'smart_190_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_195_raw', 'smart_197_raw', 'smart_198_raw', 'smart_199_raw', 'smart_200_raw', 'smart_240_raw', 'smart_241_raw', 'smart_242_raw']
+of them, columns that vary between drives: 19
+['smart_1_raw', 'smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_9_raw', 'smart_12_raw', 'smart_187_raw', 'smart_188_raw', 'smart_190_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_195_raw', 'smart_197_raw', 'smart_198_raw', 'smart_199_raw', 'smart_240_raw', 'smart_241_raw', 'smart_242_raw']
+
+
+| Metric                            | HGST HUH721212ALN604 | TOSHIBA MG07ACA14TA | **ST12000NM0008** |
+| --------------------------------- | -------------------- | ------------------- | ----------------- |
+| Failures                          | 180                  | 179                 | 145               |
+| Number of Drives                  | 9.5K                 | 37K                 | 18K               |
+| Variable SMART Attributes         | 16                   | 16                  | 19                |
+| Annualized Failure Rate (Approx.) | 7.6%                 | 1.9%                | 3.2%              |

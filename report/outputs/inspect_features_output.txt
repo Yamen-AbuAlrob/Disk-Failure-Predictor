@@ -1,0 +1,53 @@
+dev shape: (897347, 25)
+
+=== 1) Summary ===
+                    min    median       p99       max  zeros_pct  negatives  unique
+feature
+smart_1_raw           8 1.221e+08 2.417e+08 2.441e+08          0          0  884446
+smart_4_raw           1        14       199     3,872          0          0     328
+smart_5_raw           0         0     4,568  6.52e+04       92.8          0    1535
+smart_7_raw       3,925 5.334e+08 9.933e+08 6.401e+11          0          0  896910
+smart_9_raw           5 5.344e+04 5.799e+04 5.824e+04          0          0   28387
+smart_12_raw          0        14        72     3,870    0.04246          0     199
+smart_187_raw         0         0        52 6.554e+04      95.71          0     773
+smart_188_raw         0         0 4.295e+10 1.331e+12      89.74          0    1248
+smart_190_raw        16        32        45        60          0          0      45
+smart_192_raw         0         4       724 1.067e+06      5.212          0    1012
+smart_193_raw       409     2,802 1.182e+04  1.07e+06          0          0    9067
+smart_194_raw        16        32        45        60          0          0      45
+smart_195_raw         8 1.221e+08 2.417e+08 2.441e+08          0          0  884446
+smart_197_raw         0         0         0 3.082e+04      99.09          0     291
+smart_198_raw         0         0         0 3.082e+04      99.09          0     291
+smart_199_raw         0         0        20 1.629e+04      98.25          0     413
+smart_240_raw     9,313   5.3e+04 5.768e+04 5.796e+04          0          0   27956
+smart_241_raw 2.308e+10 1.521e+11 1.726e+11 2.187e+11          0          0  897109
+smart_242_raw 9.584e+10 6.845e+11 1.063e+12 1.228e+12          0          0  897329
+
+=== 2) Median by label (0 = healthy, 1 = fails within 30 days) ===
+label                 0         1
+smart_1_raw   1.221e+08 1.236e+08
+smart_4_raw          14        17
+smart_5_raw           0       432
+smart_7_raw   5.333e+08  5.93e+08
+smart_9_raw   5.344e+04 5.374e+04
+smart_12_raw         14        15
+smart_187_raw         0        27
+smart_188_raw         0 4.295e+09
+smart_190_raw        32        32
+smart_192_raw         4         5
+smart_193_raw     2,802     2,904
+smart_194_raw        32        32
+smart_195_raw 1.221e+08 1.236e+08
+smart_197_raw         0         0
+smart_198_raw         0         0
+smart_199_raw         0         0
+smart_240_raw   5.3e+04 5.308e+04
+smart_241_raw 1.522e+11 1.518e+11
+smart_242_raw 6.845e+11 6.891e+11
+
+=== 3) Feature pairs with |Spearman| > 0.9 ===
+smart_1_raw     smart_195_raw   1.000
+smart_4_raw     smart_12_raw    0.988
+smart_9_raw     smart_240_raw   0.989
+smart_190_raw   smart_194_raw   1.000
+smart_197_raw   smart_198_raw   1.000

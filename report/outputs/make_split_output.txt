@@ -1,0 +1,14 @@
+no drive appears in two sets: OK
+
+train drives= 11112  failing_drives=  87  rows=  672905  positive_rows= 1581  rate=0.235%
+val   drives=  3704  failing_drives=  29  rows=  224442  positive_rows=  474  rate=0.211%
+test  drives=  3705  failing_drives=  29  rows=  224306  positive_rows=  439  rate=0.196%
+
+saved drive lists in data/splits
+
+
+| Dataset Split | Drives | Failed Drives | Rows    | Positive Samples | Positive Rate |
+| ------------- | ------ | ------------- | ------- | ---------------- | ------------- |
+| Train         | 11,112 | 87            | 672,905 | 1,581            | 0.235%        |
+| Validation    | 3,704  | 29            | 224,442 | 474              | 0.211%        |
+| Test          | 3,705  | 29            | 224,306 | 439              | 0.196%        |

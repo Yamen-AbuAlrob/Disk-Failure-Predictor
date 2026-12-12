@@ -1,0 +1,21 @@
+done logistic_C0.001 all16
+done logistic_C0.001 top8
+done logistic_C0.001 pca8
+done tree_depth4 all16
+done tree_depth4 top8
+done tree_depth4 pca8
+          model features  roc_auc_mean  roc_auc_std  pr_auc_mean  pr_auc_std  cost_mean  cost_std  alerts_mean  alerts_std
+logistic_C0.001    all16        0.8962       0.0006       0.1788      0.0065 16805.0000   39.6611    6111.0000     83.0482
+logistic_C0.001     top8        0.9010       0.0013       0.1803      0.0071 17073.3333   63.6894    6115.3333     82.5005
+logistic_C0.001     pca8        0.9022       0.0017       0.1927      0.0016 17341.3333   16.5630    1631.3333     98.4395
+    tree_depth4    all16        0.8781       0.0007       0.1080      0.0070 16303.6667  386.6993    3175.0000    982.6368
+    tree_depth4     top8        0.8521       0.0085       0.1010      0.0091 16703.6667  797.7677    3633.6667    868.2502
+    tree_depth4     pca8        0.8550       0.0220       0.1043      0.0087 17698.0000  228.6198    2747.0000   2356.5746
+never-alert cost: 20550
+
+selected features per fold (logistic, seed 42):
+ fold 0 ['smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_9_raw', 'smart_187_raw', 'smart_188_raw', 'smart_192_raw', 'smart_197_raw']
+ fold 1 ['smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_9_raw', 'smart_187_raw', 'smart_188_raw', 'smart_192_raw', 'smart_197_raw']
+ fold 2 ['smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_9_raw', 'smart_187_raw', 'smart_188_raw', 'smart_193_raw', 'smart_197_raw']
+ fold 3 ['smart_4_raw', 'smart_5_raw', 'smart_7_raw', 'smart_9_raw', 'smart_187_raw', 'smart_188_raw', 'smart_192_raw', 'smart_197_raw']
+ fold 4 ['smart_5_raw', 'smart_7_raw', 'smart_187_raw', 'smart_188_raw', 'smart_192_raw', 'smart_193_raw', 'smart_194_raw', 'smart_197_raw']

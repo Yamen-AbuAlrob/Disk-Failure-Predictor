@@ -161,6 +161,18 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
   on the natural distribution; Random Forest and SVM not tuned yet.
 - Status: success.
 
+### EXP-03: all 16 features vs top-8 selected vs PCA-8
+- Hypothesis (proposed before the run): top8 and pca8 are about as good as all16, within noise; pca8 maybe slightly worse.
+- Setup: Logistic (C=0.001) and Decision Tree (depth 4), 3 seeds, same CV setup as section 8. Imputation, log1p, scaling, SelectKBest(f_classif, k=8) and PCA(8) are all fitted on the training part of each fold only. Script: `src/exp2_features.py`.
+- Result (cost / pooled ROC-AUC):
+  - Logistic: all16 16,805 / 0.896; top8 17,073 / 0.901; pca8 17,341 / 0.902.
+  - Tree: all16 16,304 / 0.878; top8 16,704 / 0.852; pca8 17,698 / 0.855.
+- Selected features: smart_5, 7, 187, 188, 197 in all 5 folds; smart_4, 9, 192 in most folds.
+- Interpretation: by cost, all16 is best for both models; reducing features did not help. The hypothesis holds for the AUC of Logistic only, not for cost, and not for the tree.
+- Decision: keep all 16 features.
+- Caveat: the std understates the real uncertainty (folds are fixed).
+- Status: success.
+
 ## 9. Failed, abandoned or corrected attempts (added later)
 
 | Date | What was tried | Why it failed / was corrected | What I learned |

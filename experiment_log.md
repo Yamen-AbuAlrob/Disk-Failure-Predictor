@@ -89,3 +89,53 @@ Keep a short line for each failure. These are graded as evidence of method.
 - Is the 30-day horizon the right choice? Could compare 14 / 30 / 60 days.
 - How should the huge noisy Seagate counters (SMART 1, 7, 195) be handled?
 - How many negative rows should we keep per drive (sampling), and how does it change precision?
+## 8. Experiment entries (grouped 5-fold CV on dev, by drive)
+
+Setup common to all entries below: dev set, 5 folds by drive (`fold` column),
+train undersampled 20:1 inside each fold, median imputation + log1p + scaling
+fitted on the training part of each fold only, out-of-fold scores for all
+897,347 rows (116 failing drives), cost = FP + 10 x FN, threshold chosen on the
+full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
+"Never alert" cost on dev = 10 x 2055 = 20,550.
+
+### EXP-01: baseline (never alert)
+- Result: cost 20,550, recall 0, ROC-AUC 0.5.
+- Interpretation: any model must beat 20,550 to be worth using at FN = 10 x FP.
+  Break-even precision = 1/(1+10) = 9.1%.
+- Status: success.
+
+### EXP-02: raw vs scaled vs log1p+scaled
+- Hypothesis (stated before the run): raw features fail because SMART scales
+  range from ~1e1 to ~1e12; log1p + scaling is best.
+- Setup: Logistic Regression and KNN (K=15, unweighted), `src/exp1_scaling.py`.
+- Result (cost / ROC-AUC): 
+  - Logistic: raw 20,530 / 0.603; scaled 18,779 / 0.780; log1p+scaled 17,100 / 0.881.
+  - KNN: raw 20,550 / 0.622 (best threshold = never alert); scaled 18,948 / 0.706; log1p+scaled 18,398 / 0.821.
+- Interpretation: same ordering for both models. For KNN the huge columns
+  (smart_241/242) probably dominate the distance (hypothesis, not tested).
+- Caveat: one run, one seed. K=15 not tuned.
+- Status: success.
+
+### EXP-05a (preliminary): model comparison
+- Result (cost / ROC-AUC / PR-AUC): Random Forest (depth 8) 16,720 / 0.902 / 0.167;
+  Logistic 17,100 / 0.881 / 0.149; Decision Tree (depth 5) 17,317 / 0.880 / 0.078;
+  Gaussian NB 20,550 / 0.878 / 0.062 (no profitable threshold).
+- Interpretation: differences among the top three are small relative to 116
+  failing drives. Hyperparameters not tuned yet (EXP-04).
+- Status: inconclusive (needs repeated CV).
+
+### EXP-07: KNN from scratch vs scikit-learn
+- Setup: K=5, 5,000 training rows, 1,000 queries, `src/knn_check.py`.
+- Result: max score difference 0.0, 0 prediction mismatches of 1,000.
+- Tie rule: equal distances -> earlier training row is nearer (stable sort).
+- Status: success.
+
+## 9. Failed, abandoned or corrected attempts (added later)
+
+| Date | What was tried | Why it failed / was corrected | What I learned |
+|------|----------------|-------------------------------|----------------|
+| 2026-12 | Threshold search of the first experiment scripts used quantiles 1%-99% only | The smallest possible alert rate was 1% of rows (positives are 0.2%), and "never alert" was not an option; models looked worse than doing nothing | Search ALL thresholds and include "never alert" (`cost_curve` in `src/cv_utils.py`) |
+| 2026-12 | Single validation set to select thresholds | Only 29 failing drives: unstable | Switched to 5-fold CV by drive on dev (D13) |
+| 2026-12 | `baseline_most_frequent` in the first script | It predicted "all positive" (cost 223,968), not the majority class | Correct baseline = never alert (EXP-01) |
+| 2026-12 | Test set evaluated twice (KNN, then the saved Logistic artifact) | The brief requires one single use; the test set is no longer a clean selection-free estimate | Report this honestly; all choices from now on use CV on dev only |
+| 2026-12 | Assumed there were no missing values | 13 rows (2 drives, all positives) have all SMART values missing, e.g. drive ZL00565K for 12 days | Median imputation inside the pipeline; limitation: a drive that stops reporting can fail silently |

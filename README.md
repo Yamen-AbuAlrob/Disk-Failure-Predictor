@@ -58,28 +58,28 @@ experiment_log.md           every experiment, including failed ones
 requirements.txt
 ```
 
-## 4. Setup (Linux)
+## 4. Setup (Windows)
 
-```bash
+```powershell
 git clone <REPO_URL>
 cd Disk-Failure-Predictor
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+py -3.15 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
-
-Tested with Python 3.12.
 
 ## 5. How to reproduce
 
-1. Download `data_Q2_2026.zip` from the Backblaze page above and place it in `data/raw/`.
-2. `python src/count_failures.py`   (failures per model)
-3. `python src/explore_smart.py`    (SMART coverage of candidate models)
-4. `python src/extract_model.py`    (extract ST12000NM0008)
-5. TODO: build labels and the grouped split.
-6. TODO: run the experiments.
-7. TODO: train and save the final model.
-8. TODO: run the app: `streamlit run app/app.py`
+1. Download `data_Q2_2026.zip` and place it in `data/raw/`.
+2. `python src/count_failures.py`
+3. `python src/explore_smart.py`
+4. `python src/extract_model.py`
+5. `python src/build_labels.py`
+6. `python src/make_split.py`
+7. `python src/make_dev_folds.py`
+8. Run the experiment scripts in `src/`.
+9. `python src/save_final_model.py`
+10. `streamlit run app/app.py`
 
 All random operations use the seed in `src/config.py` (`SEED = 42`).
 
@@ -95,12 +95,23 @@ All random operations use the seed in `src/config.py` (`SEED = 42`).
   the end.
 - **Class imbalance:** failures are rare. Accuracy is not used for model
   selection; we use cost, recall, precision, F1 and ROC-AUC.
-- **Baseline and models:** TODO
-- **From-scratch implementation:** TODO (KNN with NumPy, verified against scikit-learn)
+- **Baseline and models:** majority baseline, Logistic Regression, linear SVM, Gaussian Naive Bayes, Gini Decision Tree and NumPy KNN.
+- **From-scratch implementation:** NumPy Logistic Regression, linear SVM, Gini Decision Tree and KNN.
 
 ## 7. Results
 
-TODO
+The saved Logistic Regression artifact was evaluated once on the untouched test set:
+
+| Metric | Result |
+|---|---:|
+| ROC-AUC | 0.79071 |
+| Precision | 0.03970 |
+| Recall | 0.20501 |
+| F1 | 0.06652 |
+| Cost (FN = 10 x FP) | 5,667 |
+
+Detailed results are in `report/outputs/final_artifact_test_results.csv`. The Streamlit
+confidence score is a model score, not a calibrated probability.
 
 ## 8. Limitations
 

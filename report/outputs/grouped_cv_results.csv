@@ -1,0 +1,5 @@
+experiment,strength,mean_cost,mean_roc_auc
+grouped_cv_strength,0.001,6468.6,0.7965630647922207
+grouped_cv_strength,0.01,6455.2,0.7965387797586407
+grouped_cv_strength,0.1,6306.4,0.7963483106179624
+grouped_cv_strength,1.0,5217.4,0.7978384857846346

@@ -173,6 +173,14 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Caveat: the std understates the real uncertainty (folds are fixed).
 - Status: success.
 
+### EXP-05b: cost-ratio sensitivity (FN = 5, 10, 20, 50 x FP), new threshold for each ratio
+- Setup: Logistic (C=0.001), Tree (depth 4), KNN (K=61); out-of-fold scores, 3 seeds; threshold re-chosen on the full cost curve for each ratio. Script: `src/exp4_cost_ratio.py`.
+- Result (cost; never-alert cost in brackets): ratio 5: Logistic 9,211, Tree 9,131, KNN 9,172 (10,275); ratio 10: 16,805 / 16,304 / 16,848 (20,550); ratio 20: 28,380 / 28,720 / 28,860 (41,100); ratio 50: 52,530 / 57,295 / 57,886 (102,750).
+- Saving over never-alert: 10-11% at ratio 5, 18-21% at 10, 30-31% at 20, 44-49% at 50.
+- Interpretation: all three models beat never-alert at every ratio. Higher ratio means more alerts and higher recall (Logistic recall 17% at ratio 5, 69% at ratio 50). At ratios 5 and 10 the models are within noise of each other; at ratio 50 Logistic is clearly best.
+- Correction: the earlier sensitivity file (`cost_sensitivity_results.csv`) used one fixed threshold and the 1%-99% quantile grid, so it wrongly suggested a break-even ratio near 20. Superseded by this experiment.
+- Status: success.
+
 ## 9. Failed, abandoned or corrected attempts (added later)
 
 | Date | What was tried | Why it failed / was corrected | What I learned |

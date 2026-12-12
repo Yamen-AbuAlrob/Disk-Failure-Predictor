@@ -139,3 +139,35 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 | 2026-12 | `baseline_most_frequent` in the first script | It predicted "all positive" (cost 223,968), not the majority class | Correct baseline = never alert (EXP-01) |
 | 2026-12 | Test set evaluated twice (KNN, then the saved Logistic artifact) | The brief requires one single use; the test set is no longer a clean selection-free estimate | Report this honestly; all choices from now on use CV on dev only |
 | 2026-12 | Assumed there were no missing values | 13 rows (2 drives, all positives) have all SMART values missing, e.g. drive ZL00565K for 12 days | Median imputation inside the pipeline; limitation: a drive that stops reporting can fail silently |
+
+### EXP-04: hyperparameter tuning with grouped CV (under/overfitting curves)
+- Setup: same CV setup as section 8; each value run with 3 seeds (42, 43, 44),
+  mean and std reported. The seeds change only the negative sample and the
+  model randomness; the 5 folds (116 failing drives) are fixed, so the std
+  understates the real uncertainty. Scripts: `src/cv_tuning.py`,
+  `src/sweep_utils.py`, `src/exp3_tree.py`, `src/exp3_knn.py`,
+  `src/exp3_logreg.py`, `src/exp3_logreg_ext.py`. Figures in `report/figures/`.
+- Hypothesis (stated before the runs): very shallow trees and very large K underfit;
+  very deep trees and K = 1 overfit; weaker regularization (large C) overfits more.
+- Result, Decision Tree (cost / validation AUC):
+  - depth 1: 20,550 / 0.794 (underfitting: train and validation both low, no profitable threshold).
+  - depths 2-4: about 16,300-16,400 / 0.875-0.891 (best region; depth 4 has the best AUC).
+  - depth 10: 18,760 / 0.562 with train AUC 0.989; depth None: 20,204 / 0.651 with train AUC 1.0 (overfitting).
+- Result, KNN (cost / validation AUC): K=1: 20,550 / 0.695; K=15: 17,911 / 0.825;
+  K=61: 16,848 / 0.863 (best cost); K=251: 17,356 / 0.886 (best AUC, still rising,
+  the grid did not reach the optimum for AUC).
+  Train AUC of KNN is about 1 by construction (the nearest neighbour of a
+  training row is itself), so only validation AUC is used.
+- Result, Logistic Regression (C): validation AUC peaks at C=0.0001 (0.9115);
+  best cost at C=0.001 (16,805 +- 40). For C >= 1 results are flat (about 17,190).
+  Between C=0.0003 and 0.001 the number of alerts jumps from about 1,700 to
+  6,000, so cost and AUC prefer different values.
+- Interpretation: deep trees memorize the near-identical rows of the training
+  drives (train AUC 1.0, validation 0.56), which is the reason for the
+  split by drive (D1). The best trees, KNN and Logistic are within noise of each other.
+- Decision (provisional): tree depth 4, KNN K=61, Logistic C=0.001.
+- Caveats: best value chosen on the same out-of-fold scores used to report the
+  cost (optimistic); train AUC is on the undersampled 20:1 sample, validation AUC
+  on the natural distribution; Random Forest and SVM not tuned yet.
+- Status: success.
+| 2026-12 | Created `exp3_knn.py` by pasting a long command | The file came out EMPTY (0 lines), so the script ended instantly and an earlier run looked like a 46-minute hang; I blamed KNN speed wrongly | Always check `wc -l` after creating a file; KNN itself takes about 50 s per (K, seed) |

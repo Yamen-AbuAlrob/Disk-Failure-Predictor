@@ -130,16 +130,6 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Tie rule: equal distances -> earlier training row is nearer (stable sort).
 - Status: success.
 
-## 9. Failed, abandoned or corrected attempts (added later)
-
-| Date | What was tried | Why it failed / was corrected | What I learned |
-|------|----------------|-------------------------------|----------------|
-| 2026-12 | Threshold search of the first experiment scripts used quantiles 1%-99% only | The smallest possible alert rate was 1% of rows (positives are 0.2%), and "never alert" was not an option; models looked worse than doing nothing | Search ALL thresholds and include "never alert" (`cost_curve` in `src/cv_utils.py`) |
-| 2026-12 | Single validation set to select thresholds | Only 29 failing drives: unstable | Switched to 5-fold CV by drive on dev (D13) |
-| 2026-12 | `baseline_most_frequent` in the first script | It predicted "all positive" (cost 223,968), not the majority class | Correct baseline = never alert (EXP-01) |
-| 2026-12 | Test set evaluated twice (KNN, then the saved Logistic artifact) | The brief requires one single use; the test set is no longer a clean selection-free estimate | Report this honestly; all choices from now on use CV on dev only |
-| 2026-12 | Assumed there were no missing values | 13 rows (2 drives, all positives) have all SMART values missing, e.g. drive ZL00565K for 12 days | Median imputation inside the pipeline; limitation: a drive that stops reporting can fail silently |
-
 ### EXP-04: hyperparameter tuning with grouped CV (under/overfitting curves)
 - Setup: same CV setup as section 8; each value run with 3 seeds (42, 43, 44),
   mean and std reported. The seeds change only the negative sample and the
@@ -170,4 +160,14 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
   cost (optimistic); train AUC is on the undersampled 20:1 sample, validation AUC
   on the natural distribution; Random Forest and SVM not tuned yet.
 - Status: success.
+
+## 9. Failed, abandoned or corrected attempts (added later)
+
+| Date | What was tried | Why it failed / was corrected | What I learned |
+|------|----------------|-------------------------------|----------------|
+| 2026-12 | Threshold search of the first experiment scripts used quantiles 1%-99% only | The smallest possible alert rate was 1% of rows (positives are 0.2%), and "never alert" was not an option; models looked worse than doing nothing | Search ALL thresholds and include "never alert" (`cost_curve` in `src/cv_utils.py`) |
+| 2026-12 | Single validation set to select thresholds | Only 29 failing drives: unstable | Switched to 5-fold CV by drive on dev (D13) |
+| 2026-12 | `baseline_most_frequent` in the first script | It predicted "all positive" (cost 223,968), not the majority class | Correct baseline = never alert (EXP-01) |
+| 2026-12 | Test set evaluated twice (KNN, then the saved Logistic artifact) | The brief requires one single use; the test set is no longer a clean selection-free estimate | Report this honestly; all choices from now on use CV on dev only |
+| 2026-12 | Assumed there were no missing values | 13 rows (2 drives, all positives) have all SMART values missing, e.g. drive ZL00565K for 12 days | Median imputation inside the pipeline; limitation: a drive that stops reporting can fail silently |
 | 2026-12 | Created `exp3_knn.py` by pasting a long command | The file came out EMPTY (0 lines), so the script ended instantly and an earlier run looked like a 46-minute hang; I blamed KNN speed wrongly | Always check `wc -l` after creating a file; KNN itself takes about 50 s per (K, seed) |

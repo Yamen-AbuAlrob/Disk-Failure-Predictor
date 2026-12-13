@@ -1,0 +1,7 @@
+threshold: 0.47734733253060535
+ROC-AUC: 0.8393 | PR-AUC: 0.1211
+cost: 4152 | never-alert: 4390 | saving: 5.4%
+alerts: 1291 | tp: 139 | fp: 1152 | fn: 300
+precision: 0.108 | recall: 0.317
+failing drives alerted: 17 of 29
+healthy drives alerted: 23 of 3676

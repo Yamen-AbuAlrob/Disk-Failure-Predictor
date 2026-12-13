@@ -124,10 +124,12 @@ TODO. Points to include:
 
 | Member | Contribution |
 |---|---|
-| Student A (Yamen) | TODO (write what was actually done) |
+| Yamen | TODO (write what was actually done) |
 | Student B | TODO |
 
 ## 10. AI-assistance disclosure
+
+Qasim's own use of AI tools, if any, is to be stated here by him.
 
 AI tools (Claude) were used for: project planning, explanation of concepts,
 and drafting helper scripts (TODO: list exactly what else). All results were
@@ -169,7 +171,7 @@ project root, for example `python src/make_split.py`.
 | EXP-09, EXP-09b | external drive model and feature shift | `final_eval_external.py`, `compare_models_dist.py` |
 | EXP-10 | final model on the test set | `final_eval_test.py` |
 
-Older scripts by team member B (`run_*.py`, `save_final_model.py`,
+Older scripts by Qasim (`run_*.py`, `save_final_model.py`,
 `evaluate_final_artifact.py`, `smoke_test.py`) and their result files
 (`initial_experiment_results.csv`, `three_more_experiment_results.csv`, `knn_results.csv`,
 `cost_sensitivity_results.csv`, `feature_pca_results.csv`, `grouped_cv_results.csv`,
@@ -190,7 +192,7 @@ the experiment log. The model file `artifacts/disk_failure_model.npz` is also su
   plus "never alert"), not on a fixed grid.
 - **Metrics:** cost (FP + 10 x FN), precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix.
   Accuracy is not used. The reference is "never alert" (cost 20,550 on the development set).
-- **Test set:** the test set (29 failing drives) was opened three times: twice by team member B
+- **Test set:** the test set (29 failing drives) was opened three times: twice by Qasim
   before the final selection (a KNN model and a saved Logistic model), and once more by the
   final model (EXP-10). It is therefore not a selection-free estimate. All final choices were
   made by cross-validation on the development set; the main result on unseen data is the
@@ -225,19 +227,21 @@ Details: `experiment_log.md` and `report/outputs/`.
 - Scores are not calibrated probabilities (undersampling during training).
 - A drive that stops reporting can fail silently (13 rows).
 
-## 9. Team and contributions (to be confirmed by both members)
+## 9. Team and contributions
 
 | Member | Contribution |
 |---|---|
-| Student A (Yamen) | Data pipeline (extraction, labels, drive-level split, folds), feature checks, cost-curve threshold search, grouped CV, KNN from scratch and its test, experiments EXP-01 to EXP-10, Streamlit app, README and experiment log |
-| Student B (Qasem) | First experiment scripts (NumPy Logistic Regression and linear SVM, Gaussian Naive Bayes, Gini decision tree from scratch, NumPy KNN), first saved model and app, first result files (superseded) |
+| Yamen | Data pipeline (extraction, labels, drive-level split, folds), feature checks, cost-curve threshold search, grouped CV, KNN from scratch and its test, experiments EXP-01 to EXP-10, Streamlit app, README and experiment log |
+| Qasim | First experiment scripts (NumPy Logistic Regression and linear SVM, Gaussian Naive Bayes, Gini decision tree from scratch, NumPy KNN), first saved model and app, first result files (superseded) |
 
 Git history: 19 commits by yamen, 2 by qasem (the second member added his work in single large commits).
 
 ## 10. AI-assistance disclosure
 
+Qasim's own use of AI tools, if any, is to be stated here by him.
+
 Claude (Anthropic) was used for project planning, explanations, code review, and writing most
-of the code of Student A's part (`src/cv_*.py`, `exp*.py`, `final_*.py`, `prepare_external.py`,
-`app/app.py`) and drafts of `experiment_log.md` and this README. The student ran every command
+of the code of Yamen's part (`src/cv_*.py`, `exp*.py`, `final_*.py`, `prepare_external.py`,
+`app/app.py`) and drafts of `experiment_log.md` and this README. Yamen ran every command
 and checked every output. Claude also found errors in the first experiment scripts (threshold
 search, baseline, test-set use); these are listed in the experiment log.

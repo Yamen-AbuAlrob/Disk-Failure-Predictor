@@ -227,7 +227,7 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Status: success.
 
 ### EXP-10: final model on the test set (third time the test set is opened)
-- Disclosure: the test set (29 failing drives) was already evaluated twice by team member B before the final selection (a KNN model and a saved Logistic model), so it is not a selection-free estimate. This run uses the final model chosen from cross-validation on dev only and the dev threshold, with no change after seeing the result. The main unseen-data result is EXP-09.
+- Disclosure: the test set (29 failing drives) was already evaluated twice by Qasim before the final selection (a KNN model and a saved Logistic model), so it is not a selection-free estimate. This run uses the final model chosen from cross-validation on dev only and the dev threshold, with no change after seeing the result. The main unseen-data result is EXP-09.
 - Setup: `src/final_eval_test.py`, model `artifacts/final_logreg.joblib` (Logistic C=0.001, 16 features), threshold 0.4773.
 - Result: ROC-AUC 0.8393, PR-AUC 0.1211. Cost 4,152 against never-alert 4,390 (saving 5.4%). 1,291 alerts (tp 139, fp 1,152, fn 300); precision 0.108, recall 0.317. Failing drives alerted: 17 of 29; healthy drives alerted: 23 of 3,676.
 - Interpretation: still cheaper than never-alert, but by a small margin (238 cost units); precision is close to the break-even 9.1% for FN = 10 x FP. With 29 failing drives one drive moves recall by about 3.4 points, so the gap to dev (saving 18.5%) may be noise; no confidence interval was computed.

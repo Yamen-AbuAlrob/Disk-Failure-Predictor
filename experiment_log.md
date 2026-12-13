@@ -11,38 +11,49 @@ it. Record failures too. Never rewrite old entries; add a correction below them.
 - **Cost of errors:**
   - FN (missed failure): data loss, downtime (costly).
   - FP (false alarm): early replacement of a healthy drive.
-  - Assumed ratio FN = 10 x FP. Justification: TODO
+  - Assumed ratio FN = 10 x FP. Justification: an assumption, not a measured value: a missed failure means data loss and downtime, a false alarm means replacing a healthy drive early. Tested at 5, 10, 20 and 50 (EXP-05b).
   - Sensitivity check planned for ratios: 5, 10, 20, 50.
-- **Primary metric:** expected cost on validation data. Also report recall,
+- **Primary metric:** cost (FP + 10 x FN) of out-of-fold scores on the development set (5-fold CV by drive; one validation set was rejected, see section 9). Also report recall,
   precision, F1, ROC-AUC. Accuracy is not used for model selection.
 
 ## 1. Design decisions (and why)
 
 | # | Date | Decision | Reason |
 |---|------|----------|--------|
-| D1 | TODO | Split by drive (serial_number), not by row | Rows of one drive are almost identical, a row split leaks information |
-| D2 | TODO | Label = fails within next 30 days | TODO (justify the 30-day horizon: enough time to replace a drive) |
-| D3 | TODO | Drop rows whose label is unknown (last 30 days of the window, drive not failed) | Right-censoring: we cannot know their outcome |
-| D4 | TODO | One quarter only: Q2 2026 | Enough failures, fits our hardware (8-16 GB RAM, limited disk) |
-| D5 | TODO | Fixed seed 42 in src/config.py | Reproducibility |
-| D6 | TODO | Location columns (datacenter, cluster_id, vault_id, pod_id, pod_slot_num) are NOT features | They describe where a drive is, not its health; the model could learn location instead of health and would not generalize to other data centers |
-| D7 | TODO | Drive model = ST12000NM0008 | 145 failures, ~18k drives, 19 informative raw SMART columns including SMART 5, 187, 188, 197, 198, realistic failure rate. Another model will be used for the distribution-shift test |
-| D8 | TODO | Use raw SMART values (smart_N_raw) only, not normalized | Raw values are easier to interpret and explain. Normalized values may be tested later as an experiment |
+| D1 | 2026-12 | Split by drive (serial_number), not by row | Rows of one drive are almost identical, a row split leaks information |
+| D2 | 2026-12 | Label = fails within next 30 days | Enough time to replace a drive (assumed; 14 and 60 days were not compared) |
+| D3 | 2026-12 | Drop rows whose label is unknown (last 30 days of the window, drive not failed) | Right-censoring: we cannot know their outcome |
+| D4 | 2026-12 | One quarter only: Q2 2026 | Enough failures, fits our hardware (8-16 GB RAM, limited disk) |
+| D5 | 2026-12 | Fixed seed 42 in src/config.py | Reproducibility |
+| D6 | 2026-12 | Location columns (datacenter, cluster_id, vault_id, pod_id, pod_slot_num) are NOT features | They describe where a drive is, not its health; the model could learn location instead of health and would not generalize to other data centers |
+| D7 | 2026-12 | Drive model = ST12000NM0008 | 145 failures, ~18k drives, 19 informative raw SMART columns including SMART 5, 187, 188, 197, 198, realistic failure rate. Another model will be used for the distribution-shift test |
+| D8 | 2026-12 | Use raw SMART values (smart_N_raw) only, not normalized | Raw values are easier to interpret and explain. Normalized values may be tested later as an experiment |
+| D3b | 2026-12 | Correction of D3: one observation window for ALL drives, 2026-04-01 to 2026-05-31 (end of data minus 30 days) | Dropping only the healthy rows after the cutoff would make June almost all positive and the model could learn the date |
+| D9 | 2026-12 | Never used as features: failure, days_to_failure, fail_date, serial_number, date, label | They identify the row or contain the outcome (leakage) |
+| D10 | 2026-12 | First split 60/20/20 by drive (failing drives 87/29/29), seed 42; train and validation later merged into dev | Keeps the test set fixed; see D13 |
+| D11 | 2026-12 | Undersampling for training only: 20 healthy rows per positive row, inside each fold on the training parts; evaluation parts keep the natural rate (0.2%) | Scores are not calibrated, so the threshold is chosen on natural-rate out-of-fold scores; 5:1 and 50:1 not tried |
+| D12 | 2026-12 | (number not used) | - |
+| D13 | 2026-12 | Evaluation, tuning and threshold choice with 5-fold CV grouped by drive on dev (116 failing drives out-of-fold), not one validation set | The validation set had only 29 failing drives; make_datasets.py (one fixed 20:1 sample) was abandoned |
+| D14 | 2026-12 | Removed duplicated columns smart_195, smart_190, smart_198 (identical in 100% of rows): 16 features | Same information twice |
+| D15 | 2026-12 | log1p before scaling for all models | Counters range up to 1e12 (EXP-02) |
+| D16 | 2026-12 | Kept the near-duplicate pairs smart_4/smart_12 (0.988) and smart_9/smart_240 (0.989) | Not identical; not tested separately (EXP-03 compares all 16 features with 8 selected and PCA) |
+| D17 | 2026-12 | Final model: Logistic Regression C = 0.001, 16 features, threshold 0.477 from dev out-of-fold scores at FN = 10 x FP | Among the cheapest in EXP-04 and EXP-05b, best at ratio 50, least fragile in EXP-06; differences to the tree and KNN are within noise |
+| D18 | 2026-12 | Main unseen-data result = external drive model ST8000NM0055 (EXP-09); test set reported with disclosure (EXP-10) | The test set was opened twice before the final selection |
 
 ## 2. Data log
 
 | Date | What I did | What I found | Action taken |
 |------|------------|--------------|--------------|
 | 2026-12-05 | Downloaded `data_Q2_2026.zip` from Backblaze | 2.0 GB, 91 daily CSV files (2026-04-01 to 2026-06-30) | Placed in data/raw/, not tracked by Git |
-| TODO | Looked at one daily file (`explore_zip.py`) | 345,738 rows (drives) and 197 columns on 2026-04-01; 14 failures that day. First 11 columns are not SMART: date, serial_number, model, capacity_bytes, failure, datacenter, cluster_id, vault_id, pod_id, pod_slot_num, is_legacy_format | Decided not to use location columns (D6) |
-| TODO | Counted failures per model over the whole quarter (`count_failures.py`) | 81 models, 1,522 failures in the file (Backblaze reports 1,498 for the quarter; small gap, probably drives outside their report). Top models: HGST HUH721212ALN604 (180), TOSHIBA MG07ACA14TA (179), ST12000NM0008 (145) | Shortlisted 3 candidates |
-| TODO | Checked raw SMART coverage on 2026-05-15 for the 3 candidates (`explore_smart.py`) | Columns >= 90% filled and varying between drives: HGST 16, Toshiba 16, ST12000NM0008 19 | Chose ST12000NM0008 (D7) |
-| TODO | Extract chosen model from all days (`extract_model.py`) | TODO: shape, drives, failures, missing fraction per column | TODO |
-| TODO | Missing values check | TODO | TODO |
-| TODO | Outliers check (Seagate SMART 1, 7, 195 are huge noisy counters; check 188) | TODO | TODO (maybe log1p transform) |
-| TODO | Class balance after labeling | positive rate: TODO | TODO |
-| TODO | Duplicates check | TODO | TODO |
-| TODO | Leakage check | TODO | TODO |
+| 2026-12 | Looked at one daily file (`explore_zip.py`) | 345,738 rows (drives) and 197 columns on 2026-04-01; 14 failures that day. First 11 columns are not SMART: date, serial_number, model, capacity_bytes, failure, datacenter, cluster_id, vault_id, pod_id, pod_slot_num, is_legacy_format | Decided not to use location columns (D6) |
+| 2026-12 | Counted failures per model over the whole quarter (`count_failures.py`) | 81 models, 1,522 failures in the file (Backblaze reports 1,498 for the quarter; small gap, probably drives outside their report). Top models: HGST HUH721212ALN604 (180), TOSHIBA MG07ACA14TA (179), ST12000NM0008 (145) | Shortlisted 3 candidates |
+| 2026-12 | Checked raw SMART coverage on 2026-05-15 for the 3 candidates (`explore_smart.py`) | Columns >= 90% filled and varying between drives: HGST 16, Toshiba 16, ST12000NM0008 19 | Chose ST12000NM0008 (D7) |
+| 2026-12 | Extract chosen model from all days (`extract_model.py`) | shape (1,671,057 x 23), 18,521 drives, 145 failures, 2026-04-01 to 2026-06-30; the printed missing fraction is 0.0 (rounded) | 19 SMART columns kept; real missing rows were found later (next rows) |
+| 2026-12 | Missing values check | 13 rows (2 drives, all positive) have every SMART value missing (e.g. drive ZL00565K, 12 days in a row); found when the first model failed with NaN | Median imputation fitted on training parts (EXP-02 onward); limitation: a drive that stops reporting can fail silently |
+| 2026-12 | Outliers check (Seagate SMART 1, 7, 195 are huge noisy counters; check 188) | Counters up to 1e12 (smart_7, 188, 241, 242); smart_5, 187, 188, 197 are 0 in most healthy rows; smart_188 has values equal to 2^32 (hypothesis: combined counters) | log1p then scaling (D15, EXP-02) |
+| 2026-12 | Class balance after labeling | 2,494 positive rows of 1,121,653 (0.222%) from 145 failing drives (mean 17.2 positive rows per failing drive) | Undersampling in training only (D11); cost and PR-AUC instead of accuracy |
+| 2026-12 | Duplicates check | No duplicate (drive, date) rows; smart_195 = smart_1, smart_190 = smart_194, smart_198 = smart_197 in 100% of rows | Removed 195, 190, 198 (D14) |
+| 2026-12 | Leakage check | Rows of one drive are almost identical; no drive appears in two splits (checked in make_split.py); preprocessing fitted on training parts only | Split and CV by drive (D1) |
 
 ## 3. Experiment entry template
 
@@ -64,17 +75,17 @@ Copy this block for each new experiment.
 
 | ID | Experiment | Status |
 |----|------------|--------|
-| EXP-01 | Baseline (majority class) | TODO |
-| EXP-02 | Raw vs scaled features (KNN, SVM) | TODO |
-| EXP-03 | All features vs selected subset vs PCA | TODO |
-| EXP-04 | Hyperparameter tuning with grouped CV, under/overfitting curves | TODO |
-| EXP-05 | Metrics comparison and threshold selection by cost | TODO |
-| EXP-06 | Robustness: missing values, noise, distribution shift (other drive model) | TODO |
-| EXP-07 | From-scratch KNN vs scikit-learn (same predictions) | TODO |
+| EXP-01 | Baseline (majority class) | done |
+| EXP-02 | Raw vs scaled features (KNN, SVM) | done (Logistic and KNN; SVM not run) |
+| EXP-03 | All features vs selected subset vs PCA | done |
+| EXP-04 | Hyperparameter tuning with grouped CV, under/overfitting curves | done (tree, KNN, Logistic; Random Forest and SVM not tuned) |
+| EXP-05 | Metrics comparison and threshold selection by cost | done (EXP-05a, EXP-05b) |
+| EXP-06 | Robustness: missing values, noise, distribution shift (other drive model) | done (EXP-06, EXP-09, EXP-09b) |
+| EXP-07 | From-scratch KNN vs scikit-learn (same predictions) | done |
 
 ## 5. Experiment entries
 
-(Add entries here, newest at the bottom.)
+The experiment entries are in section 8 (grouped 5-fold CV on the development set, EXP-01 to EXP-10); failed or corrected attempts are in section 9.
 
 ## 6. Failed or abandoned attempts
 
@@ -82,13 +93,16 @@ Keep a short line for each failure. These are graded as evidence of method.
 
 | Date | What I tried | Why it failed | What I learned |
 |------|--------------|---------------|----------------|
-| TODO | TODO | TODO | TODO |
+| 2026-12 | See the table in section 9 (entries added later) | - | - |
 
 ## 7. Open questions
 
 - Is the 30-day horizon the right choice? Could compare 14 / 30 / 60 days.
 - How should the huge noisy Seagate counters (SMART 1, 7, 195) be handled?
 - How many negative rows should we keep per drive (sampling), and how does it change precision?
+
+Status at the end of the project: the 30-day horizon was not compared with 14 or 60 days; the huge counters are handled with log1p (EXP-02); the 20:1 undersampling ratio was fixed (5:1 and 50:1 not tried); Random Forest and SVM were not tuned.
+
 ## 8. Experiment entries (grouped 5-fold CV on dev, by drive)
 
 Setup common to all entries below: dev set, 5 folds by drive (`fold` column),

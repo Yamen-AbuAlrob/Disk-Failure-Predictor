@@ -205,6 +205,13 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Decision: no changes to the model after seeing this result; it is reported as a limitation. The app must say that it was built for ST12000NM0008.
 - Status: success (negative result).
 
+### EXP-09b: why the external model differs (feature distributions, healthy rows only)
+- Setup: `src/compare_models_dist.py`, healthy rows of dev vs ST8000NM0055, log1p scale, shift measured in dev standard deviations. Output `report/outputs/dist_dev_vs_ext.csv`.
+- Result: largest shifts in smart_193 (7.1 sd), smart_240 (2.5), smart_9 (2.1), smart_192 (1.3). Median power-on time is higher in ST8000NM0055 (about 76k vs 54k hours if smart_9 counts hours; derived from the log values). Warning signals fire more on healthy rows of the external model: smart_5 non-zero in 25.4% (dev 7.0%), smart_187 in 13.6% (4.1%), smart_197 in 4.5% (0.84%); in its failing rows they are 83.8%, 83.2%, 28.9%.
+- Interpretation (hypothesis, not tested): the external drives are older, so SMART warnings are common on healthy drives too; the same threshold then raises many false alarms (29% of healthy drives). smart_193 is far outside the training range.
+- Decision: no change to the model after seeing the external result; reported as a limitation.
+- Status: success.
+
 ## 9. Failed, abandoned or corrected attempts (added later)
 
 | Date | What was tried | Why it failed / was corrected | What I learned |

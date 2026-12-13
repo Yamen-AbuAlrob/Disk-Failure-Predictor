@@ -189,6 +189,15 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Caveats: cell-wise random missingness (real missing values are whole rows); one drive model and only one month of shift; April labels look into May; few failing drives in May. Tree clean cost differs by about 175 from EXP-04 only because of the random stream, which shows the noise level.
 - Status: success.
 
+### EXP-08: error analysis at drive level
+- Setup: Logistic (C=0.001), out-of-fold scores (seed 42), threshold chosen by cost at FN = 10 x FP (threshold 0.477, row-level cost 16,761, recall 899/2055). Script `src/exp8_error_analysis.py`, per-drive table in `report/outputs/exp8_failing_drives.csv`.
+- Result: 78 of 116 failing drives (67.2%) got at least one alert inside their 30-day window (row-level recall is 43.7%). Day of the first alert before failure: median 19; 62 drives with at least 7 days of notice, 48 with at least 14 days. 99 of 14,700 healthy drives (0.7%) got at least one alert.
+- Caught vs missed drives (share with a non-zero value in the positive rows): smart_5 100% vs 47%, smart_187 100% vs 50%, smart_188 88% vs 42%, smart_197 77% vs 13%. About half of the missed drives show no clear SMART warning, which is consistent with a recall ceiling below 100%.
+- Early rows of failing drives (older than 30 days before failure): 327 of 1,751 rows (18.7%) were alerted, against roughly 0.55% for healthy drives (derived). The 30-day label counts these as false alarms, although the drive does fail later.
+- Row-level false alarms are concentrated: about 49 alerted rows per alerted healthy drive (derived), so drive-level precision (about 44% = 78 / (78 + 99), approximate) is much higher than row-level precision (14%).
+- Caveats: one seed; threshold chosen on the same scores; only 116 failing drives; "alerted drives" counts any alert, not an operational alert policy.
+- Status: success.
+
 ## 9. Failed, abandoned or corrected attempts (added later)
 
 | Date | What was tried | Why it failed / was corrected | What I learned |

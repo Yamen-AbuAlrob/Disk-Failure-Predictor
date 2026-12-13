@@ -79,13 +79,13 @@ if st.button("Predict", type="primary"):
     replace = score >= threshold
 
     c1, c2 = st.columns(2)
-    c1.metric("Failure-risk score", f"{score:.3f}")
+    c1.metric("Failure-risk score (0-100)", f"{100 * score:.1f}")
     c2.metric("Decision", "Replace / investigate" if replace else "Keep monitoring")
     st.progress(min(max(score, 0.0), 1.0))
     st.warning("The score is NOT a calibrated probability: the model was trained on a "
                "sample with 20 healthy rows per failing row. Use it only to rank risk "
                "and compare with the threshold.")
-    st.info(f"Decision threshold: {threshold:.3f}, chosen by cost on development data, "
+    st.info(f"Decision threshold: {100 * threshold:.1f} (on the same 0-100 scale), chosen by cost on development data, "
             "assuming a missed failure costs 10 times a false alarm.")
 
 with st.expander("Limitations (read before using)"):

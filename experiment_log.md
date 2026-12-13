@@ -198,6 +198,13 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Caveats: one seed; threshold chosen on the same scores; only 116 failing drives; "alerted drives" counts any alert, not an operational alert policy.
 - Status: success.
 
+### EXP-09: external evaluation on another drive model (ST8000NM0055, same quarter)
+- Setup: final model = Logistic (C=0.001), 16 features, median imputation + log1p + scaling, fitted on ALL dev (undersampled 20:1); threshold 0.4773 chosen on dev out-of-fold scores at FN = 10 x FP (dev cost 16,761). Evaluated ONCE on ST8000NM0055 (112 failing drives, 13,112 drives, 791,217 rows, 0 drives shared with dev/test), same labeling code. Scripts `src/prepare_external.py`, `src/final_eval_external.py`. Hypothesis (stated before the run): AUC drops below 0.90 and the threshold transfers badly.
+- Result: ROC-AUC 0.863, PR-AUC 0.033. With the fixed dev threshold: 112,675 alerts (14.2% of rows), cost 116,119 against never-alert 13,960 (8 times worse). 95 of 112 failing drives alerted (85%), but also 3,783 of 13,000 healthy drives (29%; 0.7% on dev). For reference only, a threshold chosen on the external data itself (0.997) gives cost 13,671, a 2% saving.
+- Interpretation: the ranking transfers (AUC 0.863) but the score scale and the threshold do not; with this model the cost-optimal rule would have to be recalibrated for each drive model, and even then the gain is small. Possible cause (not tested): SMART value scales differ between models.
+- Decision: no changes to the model after seeing this result; it is reported as a limitation. The app must say that it was built for ST12000NM0008.
+- Status: success (negative result).
+
 ## 9. Failed, abandoned or corrected attempts (added later)
 
 | Date | What was tried | Why it failed / was corrected | What I learned |

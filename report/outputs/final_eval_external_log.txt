@@ -1,0 +1,15 @@
+dev OOF: {'threshold': 0.47734733253060535, 'cost': 16761.0, 'tn': 890091, 'fp': 5201, 'fn': 1156, 'tp': 899}
+dev OOF ROC-AUC: 0.8958
+saved artifacts/final_logreg.joblib | threshold: 0.47734733253060535
+NaN after preparation: 0
+
+== external: ST8000NM0055, fixed dev threshold ==
+ROC-AUC: 0.8631 | PR-AUC: 0.0333
+cost: 116119 | never-alert cost: 13960 | saving: -731.8%
+alerts: 112675 | tp: 956 | fp: 111719 | fn: 440
+precision: 0.008 | recall: 0.685
+failing drives alerted at least once: 95 of 112
+healthy drives alerted at least once: 3783 of 13000
+
+for reference only (threshold chosen ON the external data, optimistic): {'threshold': 0.9970243191906389, 'cost': 13671.0, 'tn': 789390, 'fp': 431, 'fn': 1324, 'tp': 72}
+saved report/outputs/final_external_results.csv

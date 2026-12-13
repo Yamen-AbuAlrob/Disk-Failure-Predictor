@@ -1,0 +1,2 @@
+set,threshold,roc_auc,pr_auc,cost,never_alert_cost,alerts,tp,fp,fn,failing_drives,failing_drives_alerted,healthy_drives,healthy_drives_alerted,oracle_threshold_cost
+ST8000NM0055,0.47734733253060535,0.8631233258760683,0.033341731425753286,116119,13960,112675,956,111719,440,112,95,13000,3783,13671.0

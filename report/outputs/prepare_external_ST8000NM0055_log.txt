@@ -1,0 +1,32 @@
+done 10 of 91
+done 20 of 91
+done 30 of 91
+done 40 of 91
+done 50 of 91
+done 60 of 91
+done 70 of 91
+done 80 of 91
+done 90 of 91
+
+rows: 791217 | drives: 13112 | failing drives: 112
+positive rows: 1396 | rate: 0.176% | drives with a positive row: 112
+drives shared with dev/test: 0
+
+missing fraction per feature:
+smart_1_raw      0.0
+smart_4_raw      0.0
+smart_5_raw      0.0
+smart_7_raw      0.0
+smart_9_raw      0.0
+smart_12_raw     0.0
+smart_187_raw    0.0
+smart_188_raw    0.0
+smart_192_raw    0.0
+smart_193_raw    0.0
+smart_194_raw    0.0
+smart_197_raw    0.0
+smart_199_raw    0.0
+smart_240_raw    0.0
+smart_241_raw    0.0
+smart_242_raw    0.0
+saved: data/processed/ext_ST8000NM0055.parquet

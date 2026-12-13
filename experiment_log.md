@@ -181,6 +181,14 @@ full cost curve (`src/cv_utils.py`), seed 42. Test set not used.
 - Correction: the earlier sensitivity file (`cost_sensitivity_results.csv`) used one fixed threshold and the 1%-99% quantile grid, so it wrongly suggested a break-even ratio near 20. Superseded by this experiment.
 - Status: success.
 
+### EXP-06: robustness (missing values, noise, time shift)
+- Setup: Logistic (C=0.001) and Tree (depth 4) trained on clean training parts of each fold; evaluation parts perturbed; threshold fixed from the clean out-of-fold scores; 3 seeds; script `src/exp5_robustness.py`. Missing values: random cells set to NaN then median-imputed. Noise: Gaussian added in the scaled space (0.1, 0.5, 1.0 sd). Time shift: train only on rows before 2026-05-01, evaluate on April rows (in time) and May rows (shifted), held-out drives in both.
+- Result (cost, saving vs never-alert): Logistic clean 16,804 (18.2%), missing 5/20/40% 17,032 / 17,850 / 18,818 (17.1 / 13.1 / 8.4%), noise 0.1/0.5/1.0 sd 17,000 / 17,579 / 18,606 (17.3 / 14.5 / 9.5%). Tree clean 16,129 (21.5%), missing 19,174 at 40% (6.7%), noise 1.0 sd 20,698 (-0.7%, worse than never-alert).
+- Time shift: Logistic AUC 0.909 (April) vs 0.908 (May); saving 20.9% vs 12.4%; precision 0.165 vs 0.124. Tree AUC 0.816 for both; saving 14.6% vs 9.0%.
+- Interpretation: performance degrades gradually. The tree is more fragile than Logistic. Under time shift the ranking quality stays but the fixed threshold fits May worse.
+- Caveats: cell-wise random missingness (real missing values are whole rows); one drive model and only one month of shift; April labels look into May; few failing drives in May. Tree clean cost differs by about 175 from EXP-04 only because of the random stream, which shows the noise level.
+- Status: success.
+
 ## 9. Failed, abandoned or corrected attempts (added later)
 
 | Date | What was tried | Why it failed / was corrected | What I learned |

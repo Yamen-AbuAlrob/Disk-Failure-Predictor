@@ -1,0 +1,32 @@
+done logistic_C0.001 42
+done logistic_C0.001 43
+done logistic_C0.001 44
+done tree_depth4 42
+done tree_depth4 43
+done tree_depth4 44
+          model      scenario  roc_auc      cost  never_alert_cost  saving_pct   alerts  recall  precision
+logistic_C0.001         clean    0.897 16804.333           20550.0      18.227 5890.333   0.426      0.149
+logistic_C0.001  missing_5pct    0.893 17031.667           20550.0      17.121 5300.000   0.390      0.151
+logistic_C0.001 missing_20pct    0.879 17850.000           20550.0      13.139 3698.333   0.283      0.157
+logistic_C0.001 missing_40pct    0.842 18818.333           20550.0       8.427 1990.000   0.165      0.170
+logistic_C0.001   noise_0.1sd    0.897 17000.000           20550.0      17.275 5943.000   0.420      0.145
+logistic_C0.001   noise_0.5sd    0.888 17579.333           20550.0      14.456 6346.333   0.412      0.134
+logistic_C0.001   noise_1.0sd    0.875 18606.333           20550.0       9.458 7300.000   0.409      0.115
+    tree_depth4         clean    0.874 16128.667           20550.0      21.515 2717.667   0.316      0.239
+    tree_depth4  missing_5pct    0.862 16624.667           20550.0      19.101 2546.333   0.286      0.231
+    tree_depth4 missing_20pct    0.807 17804.333           20550.0      13.361 1988.000   0.209      0.216
+    tree_depth4 missing_40pct    0.732 19174.000           20550.0       6.696 1278.667   0.117      0.188
+    tree_depth4   noise_0.1sd    0.873 16456.667           20550.0      19.919 3144.667   0.320      0.209
+    tree_depth4   noise_0.5sd    0.838 18367.000           20550.0      10.623 3907.333   0.269      0.143
+    tree_depth4   noise_1.0sd    0.799 20697.667           20550.0      -0.719 5673.333   0.244      0.089
+done shift logistic_C0.001 42
+done shift logistic_C0.001 43
+done shift logistic_C0.001 44
+done shift tree_depth4 42
+done shift tree_depth4 43
+done shift tree_depth4 44
+          model      scenario  positives  roc_auc     cost  never_alert_cost  saving_pct   alerts  recall  precision
+logistic_C0.001 in_time_april     1153.0    0.909 9114.667           11530.0      20.948 2963.667   0.424      0.165
+logistic_C0.001   shifted_may      902.0    0.908 7903.333            9020.0      12.380 3103.667   0.425      0.124
+    tree_depth4 in_time_april     1153.0    0.816 9852.333           11530.0      14.550 2546.333   0.333      0.160
+    tree_depth4   shifted_may      902.0    0.816 8208.000            9020.0       9.002 2715.333   0.356      0.128
